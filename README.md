@@ -82,42 +82,6 @@ app/src/main/java/com/vat/icare/
 6. Create an [Agora](https://www.agora.io) project and put your App ID where the call screens expect it. Do not commit the App Certificate.
 7. Apply the security rules from the section below, then run the app.
 
-## Security notes (read before publishing)
-
-- Never commit `google-services.json`, Agora certificates, FCM keys or keystores.
-- Do not store passwords in the database. Firebase Auth already handles them.
-- Write Realtime Database rules so users can only read and write their own data and their own chats. Do not leave test-mode rules in place.
-- Generate Agora tokens on a server or Cloud Function, not inside the app.
-
-## Roadmap / To do
-
-**Fix first**
-- [ ] Remove the hardcoded Agora App Certificate and the old FCM server key from the code.
-- [ ] Stop saving passwords in the database during registration.
-- [ ] Replace the committed `google-services.json` with your own and add it to `.gitignore`.
-- [ ] Remove the `firebase-crash` dependency (Crashlytics replaces it) and add a Facebook app ID only if Facebook login is kept.
-- [ ] Finish `PersonalChats.sendMessage()` (it clears the text box but does not yet write the message).
-- [ ] Fix `InComingCallActivity.cancelCall()` (`HasCalled` is checked but `IsCalling` is read).
-- [ ] Fix `EditProfileActivity` image pick (crashes because `data.getExtras()` is null).
-- [ ] Show the heart rate correctly on the results screen.
-
-**Backend and quality**
-- [ ] Database security rules and `.indexOn` indexes.
-- [ ] Query only the data needed (doctors by `type`, bookings by `doctorId`) instead of downloading whole nodes.
-- [ ] Remove listeners in `onStop` / `onDestroyView` to avoid leaks and crashes.
-- [ ] Push notifications through FCM HTTP v1 using a Cloud Function.
-- [ ] Update dependencies, `targetSdk` and `compileSdk` (Google Play now requires a newer target).
-
-**Feature ideas**
-- [ ] Forgot-password and email verification.
-- [ ] Appointment status (pending, accepted, cancelled) with notifications.
-- [ ] Doctor availability slots and ratings.
-- [ ] Sync vital-sign history to Firebase and share it with a doctor.
-- [ ] Charts for heart rate, blood pressure and sugar over time.
-- [ ] Medicine reminders that survive a reboot and repeat daily.
-- [ ] Dark mode, and Hindi and other languages.
-- [ ] Unit and UI tests, plus GitHub Actions to build on every push.
-
 ## Credits
 
-Developed by **Pradeep Rai** for a college project, in collaboration with _(add your partner's name)_.
+Developed by **Pradeep Rai**
