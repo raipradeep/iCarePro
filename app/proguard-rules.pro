@@ -19,4 +19,21 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+# Only used when `minifyEnabled true` is set for the release build type.
+
+# Readable crash reports (Crashlytics uses these)
+-keepattributes SourceFile,LineNumberTable,Signature,*Annotation*
+-renamesourcefileattribute SourceFile
+
+# Agora SDK (this rule was already in your file)
 -keep class io.agora.**{*;}
+
+# Firebase Realtime Database maps snapshots onto these classes by field/getter name,
+# so R8 must not rename or remove their members.
+-keep class com.vat.icare.pojo.** { *; }
+
+# Room entity and its fields
+-keep class com.vat.icare.utils.romDB.VitalSign { *; }
+
+# Gson / Retrofit models, if you still use them
+-keep class com.vat.icare.chats.fcm.** { *; }
