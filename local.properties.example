@@ -1,0 +1,2 @@
+# Add this line to YOUR local.properties (it is git-ignored). Never commit it.
+AGORA_APP_ID=your_new_agora_app_id_here

@@ -64,7 +64,7 @@ public class VitalSignsResults extends AppCompatActivity {
             VO2 = bundle.getInt("O2R");
             userName = bundle.getString("userName");
             VSRR.setText(String.valueOf(VRR));
-            VSHR.setText(String.valueOf(VBP2));
+            VSHR.setText(String.valueOf(VHR));
             VSBPS.setText(VBP1 + " / " + VBP2);
         }
         binding.btnStartAgain.setOnClickListener(new View.OnClickListener() {
@@ -79,15 +79,28 @@ public class VitalSignsResults extends AppCompatActivity {
             public void onClick(View view) {
 
 
-                int sugar = Integer.parseInt(binding.edtSugar.getText().toString());
-                int pulse = Integer.parseInt(binding.RRV.getText().toString());
-                if(String.valueOf(sugar).equals("")){
-                    Toast.makeText(context, "Please take another Measure", Toast.LENGTH_SHORT).show();
+                String sugarText = binding.edtSugar.getText().toString().trim();
+                String heartText = binding.HRV.getText().toString().trim();
+
+                if (sugarText.isEmpty()) {
+                    binding.edtSugar.setError("Please enter your sugar level");
+                    binding.edtSugar.requestFocus();
+                    return;
                 }
-                if (String.valueOf(sugar).isEmpty()) {
-                    Toast.makeText(context, "No data is available to save", Toast.LENGTH_SHORT).show();
+                if (heartText.isEmpty()) {
+                    Toast.makeText(context, "No data is available to save. Please take another measure", Toast.LENGTH_SHORT).show();
+                    return;
                 }
-                VitalSign vitalSign = new VitalSign(userName, VBP1, VBP2, VRR,
+
+                int sugar, pulse;
+                try {
+                    sugar = Integer.parseInt(sugarText);
+                    pulse = Integer.parseInt(heartText);
+                } catch (NumberFormatException e) {
+                    Toast.makeText(context, "Please enter a valid number", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                VitalSign vitalSign = new VitalSign(userName, VBP1, VBP2, VHR,
                         sugar, pulse, dateToday);
                 viewModel.insertStudent(vitalSign);
                 VSRR.setText("");

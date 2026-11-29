@@ -1,41 +1,42 @@
 {
   "project_info": {
-    "project_number": "246926867174",
-    "project_id": "icarepro-7a66c",
-    "storage_bucket": "icarepro-7a66c.appspot.com"
+    "project_number": "435314041612",
+    "firebase_url": "https://icare-7799d-default-rtdb.firebaseio.com",
+    "project_id": "icare-7799d",
+    "storage_bucket": "icare-7799d.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:246926867174:android:9fbb4f86bf1e1b9325d927",
+        "mobilesdk_app_id": "1:435314041612:android:1b377944a034833842df29",
         "android_client_info": {
           "package_name": "com.vat.icare"
         }
       },
       "oauth_client": [
         {
-          "client_id": "246926867174-md3cao0anrk85ks7v35m0impu9fp2g3s.apps.googleusercontent.com",
+          "client_id": "435314041612-uv0dnn9e8t5muefbjlt6oitprlppegti.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.vat.icare",
-            "certificate_hash": "51c4457198238e201efaefb1daab777fe9921685"
+            "certificate_hash": "6045ec66d9a8db6380e7c2ec8b7728bb1af0d5b9"
           }
         },
         {
-          "client_id": "246926867174-snsfpt8ah44tn63cjfmh991or1amclil.apps.googleusercontent.com",
+          "client_id": "435314041612-24pbpq9p40aunu36r4bnh8b1ckjm7soj.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDlMVFNIGjcP6tnCiPSiUP37JVpXhs0Fuc"
+          "current_key": "AIzaSyDbNg1lICWgsRgf5BRVsESqUI6uSdYd7vk"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "246926867174-snsfpt8ah44tn63cjfmh991or1amclil.apps.googleusercontent.com",
+              "client_id": "435314041612-24pbpq9p40aunu36r4bnh8b1ckjm7soj.apps.googleusercontent.com",
               "client_type": 3
             }
           ]

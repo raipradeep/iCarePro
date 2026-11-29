@@ -36,7 +36,6 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ServerValue;
-import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.vat.icare.R;
@@ -238,10 +237,8 @@ public class RegistrationActivity extends AppCompatActivity {
                     if (firebaseUser != null) {
                         String userid = firebaseUser.getUid();
                         Map map = new HashMap<>();
-                        map.put("token", FirebaseInstanceId.getInstance().getToken());
                         map.put("name", fullName);
                         map.put("email", email);
-                        map.put("password", password);
                         map.put("type", "User");
                         map.put("height", binding.edtHeight.getText().toString().trim());
                         map.put("weight", binding.edtWeight.getText().toString().trim());

@@ -27,7 +27,7 @@ import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
-import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.vat.icare.R;
 import com.vat.icare.chats.fcm.SessionManager;
 import com.vat.icare.databinding.ActivityLoginBinding;
@@ -111,11 +111,12 @@ public class LoginActivity extends AppCompatActivity {
             @Override
             public void onComplete(@NonNull Task<AuthResult> task) {
                 if (task.isSuccessful()) {
-                    String token = FirebaseInstanceId.getInstance().getToken();
                     String userid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+                    FirebaseMessaging.getInstance().getToken().addOnSuccessListener(fcmToken ->
+                            FirebaseDatabase.getInstance().getReference().child("Users").child(userid).child("token").setValue(fcmToken));
                     FirebaseDatabase.getInstance().getReference().child("Users")
-                            .child(userid).child("token")
-                            .setValue(token).addOnCompleteListener(new OnCompleteListener<Void>() {
+                            .child(userid).child("lastLogin")
+                            .setValue(com.google.firebase.database.ServerValue.TIMESTAMP).addOnCompleteListener(new OnCompleteListener<Void>() {
                         @Override
                         public void onComplete(@NonNull Task<Void> task) {
                             if (task.isSuccessful()) {

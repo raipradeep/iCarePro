@@ -36,11 +36,14 @@ import com.vat.icare.calls.VideoCallActivity;
 import com.vat.icare.databinding.ActivityPersonnalChatsBinding;
 import com.vat.icare.pojo.Message;
 import com.vat.icare.pojo.User;
+import com.vat.icare.utils.Utils;
 
 import org.json.JSONObject;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Timer;
 import java.util.TimerTask;
 import java.io.IOException;
@@ -307,13 +310,36 @@ public class PersonalChats extends AppCompatActivity {
     }
 
     private void sendMessage() {
+        String message = binding.messageEditText.getText().toString().trim();
 
-        String message = binding.messageEditText.getText().toString();
-
-        if (message.length() == 0) {
+        if (message.isEmpty()) {
             Toast.makeText(getApplicationContext(), "Message cannot be empty", Toast.LENGTH_SHORT).show();
-        } else {
-            binding.messageEditText.setText("");
+            return;
         }
+
+        DatabaseReference reference = FirebaseDatabase.getInstance().getReference();
+
+        Map<String, Object> messageMap = new HashMap<>();
+        messageMap.put("message", message);
+        messageMap.put("type", "text");
+        messageMap.put("from", currentUserId);
+        messageMap.put("to", otherUserId);
+        messageMap.put("timestamp", ServerValue.TIMESTAMP);
+
+        // Same layout as DoctorChattingActivity: one copy under each side of the conversation
+        final String key = Utils.getChatUniqueId();
+        reference.child(REF_CHATS).child(strSender).child(key).setValue(messageMap);
+        reference.child(REF_CHATS).child(strReceiver).child(key).setValue(messageMap);
+
+        // Record picked up by the Cloud Function that sends the push notification
+        Map<String, Object> notification = new HashMap<>();
+        notification.put("from", currentUserId);
+        notification.put("title", "You have a new Message");
+        notification.put("body", message);
+        notification.put("type", "user");
+        notification.put("timestamp", ServerValue.TIMESTAMP);
+        reference.child("Notifications").child(otherUserId).push().setValue(notification);
+
+        binding.messageEditText.setText("");
     }
 }

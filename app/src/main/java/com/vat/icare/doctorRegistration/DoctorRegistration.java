@@ -31,7 +31,6 @@ import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ServerValue;
-import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.storage.FirebaseStorage;
 import com.google.firebase.storage.StorageReference;
 import com.vat.icare.R;
@@ -235,12 +234,10 @@ public class DoctorRegistration extends AppCompatActivity {
                             if (firebaseUser != null) {
                                 String userid = firebaseUser.getUid();
                                 Map map = new HashMap<>();
-                                map.put("token", FirebaseInstanceId.getInstance().getToken());
                                 map.put("certification", certification);
                                 map.put("name", nameFull);
                                 map.put("email", email);
                                 map.put("type", "Doctor");
-                                map.put("password", password);
                                 map.put("medicalDegree", medicalDegree);
                                 map.put("speciality", speciality);
                                 map.put("collage", collage);

@@ -41,3 +41,12 @@ local.properties
 /.idea/sonarlint/securityhotspotstore/e/0/e0fe506e0ec29d9442ce1cfdda28fcf2619d42d4
 /.idea/sonarlint/issuestore/f/6/f604f10ff9330ffa7d760a18cb5a72f753bdde29
 /.idea/sonarlint/securityhotspotstore/f/6/f604f10ff9330ffa7d760a18cb5a72f753bdde29
+
+# Secrets - never commit these
+app/google-services.json
+google-services.json
+*.jks
+*.keystore
+.env
+functions/node_modules/
+functions/.env*

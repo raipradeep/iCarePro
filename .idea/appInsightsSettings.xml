@@ -9,9 +9,9 @@
               <option name="connection">
                 <ConnectionSetting>
                   <option name="appId" value="com.vat.icare" />
-                  <option name="mobileSdkAppId" value="1:246926867174:android:9fbb4f86bf1e1b9325d927" />
-                  <option name="projectId" value="icarepro-7a66c" />
-                  <option name="projectNumber" value="246926867174" />
+                  <option name="mobileSdkAppId" value="1:435314041612:android:1b377944a034833842df29" />
+                  <option name="projectId" value="icare-7799d" />
+                  <option name="projectNumber" value="435314041612" />
                 </ConnectionSetting>
               </option>
               <option name="signal" value="SIGNAL_UNSPECIFIED" />

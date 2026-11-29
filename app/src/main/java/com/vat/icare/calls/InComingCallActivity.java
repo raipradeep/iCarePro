@@ -138,7 +138,7 @@ public class InComingCallActivity extends AppCompatActivity {
         userRef.child(caller_userid).child("Incoming").addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (snapshot.exists() && snapshot.hasChild("HasCalled")) {
+                if (snapshot.exists() && snapshot.hasChild("IsCalling")) {
                     incomingID = snapshot.child("IsCalling").getValue().toString();
 
                     userRef.child(incomingID).child("Outgoing").removeValue().addOnCompleteListener(new OnCompleteListener<Void>() {

@@ -131,28 +131,40 @@ public class EditProfileActivity extends AppCompatActivity {
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 0 && resultCode == Activity.RESULT_OK) {
-            try {
-                Bundle bundle = data.getExtras();
-                Bitmap bitmap = bundle.getParcelable("data");
-
-                Bitmap bmp = (Bitmap) data.getExtras().get("data");
-                ByteArrayOutputStream stream = new ByteArrayOutputStream();
-                bmp.compress(Bitmap.CompressFormat.PNG, 90, stream);
-                byte[] byteArray = stream.toByteArray();
-                Bitmap bitmap2 = BitmapFactory.decodeByteArray(byteArray, 0,
-                        byteArray.length);
-                Bitmap bm = (Bitmap) data.getExtras().get("data");
-                ByteArrayOutputStream bao = new ByteArrayOutputStream();
-                bm.compress(Bitmap.CompressFormat.JPEG, 99, bao);
-                byte[] ba = bao.toByteArray();
-                String convbase64 = Base64.encodeToString(ba, Base64.DEFAULT);
-                base64 = convbase64.replaceAll("\n","");
-
-                binding.imgUser.setImageBitmap(bitmap);
-            } catch (Exception e) {
-                e.printStackTrace();
+        if (requestCode != 0 || resultCode != Activity.RESULT_OK || data == null) {
+            return;
+        }
+        try {
+            Bitmap bitmap = null;
+            if (data.getData() != null) {
+                // Normal case: gallery apps return the image as a Uri
+                try (java.io.InputStream in = getContentResolver().openInputStream(data.getData())) {
+                    Bitmap full = BitmapFactory.decodeStream(in);
+                    if (full != null) {
+                        int max = 512; // keep the Base64 string small for the Realtime Database
+                        float scale = Math.min(1f, (float) max / Math.max(full.getWidth(), full.getHeight()));
+                        bitmap = Bitmap.createScaledBitmap(full,
+                                Math.max(1, Math.round(full.getWidth() * scale)),
+                                Math.max(1, Math.round(full.getHeight() * scale)), true);
+                    }
+                }
+            } else if (data.getExtras() != null) {
+                // Some gallery apps honour the "crop" extra and return a small thumbnail instead
+                bitmap = (Bitmap) data.getExtras().get("data");
             }
+
+            if (bitmap == null) {
+                Toast.makeText(this, "Could not load the selected image", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            ByteArrayOutputStream bao = new ByteArrayOutputStream();
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 85, bao);
+            base64 = Base64.encodeToString(bao.toByteArray(), Base64.NO_WRAP);
+            binding.imgUser.setImageBitmap(bitmap);
+        } catch (Exception e) {
+            e.printStackTrace();
+            Toast.makeText(this, "Could not load the selected image", Toast.LENGTH_SHORT).show();
         }
     }
 }

@@ -11,8 +11,8 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.databinding.DataBindingUtil;
 
+import com.vat.icare.BuildConfig;
 import com.vat.icare.R;
-import com.vat.icare.chats.media.RtcTokenBuilder2;
 import com.vat.icare.databinding.ActivityAudioCallBinding;
 
 import io.agora.rtc2.ChannelMediaOptions;
@@ -24,12 +24,11 @@ import io.agora.rtc2.RtcEngineConfig;
 public class AudioCallActivity extends AppCompatActivity {
 
     // Fill the App ID of your project generated on Agora Console.
-    private final String appId = "caae4abb903349e890872ea2edf59feb";
+    private final String appId = BuildConfig.AGORA_APP_ID;
     // Fill the channel name.
     private String channelName = "iCarePro";
     // Fill the temp token generated on Agora Console.
     private String token = null;
-    private String appCertificate = "55a68d6c33ff4fdfab540f05e53a1cd0";
     // An integer that identifies the local user.
     private int uid = 0;
     // Track the status of your connection
@@ -127,10 +126,13 @@ public class AudioCallActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         binding = DataBindingUtil.setContentView(this, R.layout.activity_audio_call);
 
-        RtcTokenBuilder2 tokenBuilder = new RtcTokenBuilder2();
-        int timeStamp = (int) (System.currentTimeMillis() / 1000 + 300);
-        token = tokenBuilder.buildTokenWithUid(
-                appId, appCertificate, channelName, uid, RtcTokenBuilder2.Role.ROLE_PUBLISHER, timeStamp, timeStamp);
+        // No certificate in the app. With an Agora project in "App ID only" mode no token is needed (token stays null).
+        // For production, fetch a token from your own server / Cloud Function.
+        if (appId == null || appId.isEmpty()) {
+            Toast.makeText(this, "Agora App ID is missing. Add AGORA_APP_ID to local.properties", Toast.LENGTH_LONG).show();
+            finish();
+            return;
+        }
 
         if (!checkSelfPermission()) {
             ActivityCompat.requestPermissions(this, REQUESTED_PERMISSIONS, PERMISSION_REQ_ID);

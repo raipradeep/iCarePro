@@ -6,6 +6,12 @@ plugins {
     id 'kotlin-kapt'
 }
 
+def localProps = new Properties()
+def localFile = rootProject.file('local.properties')
+if (localFile.exists()) {
+    localFile.withInputStream { localProps.load(it) }
+}
+
 android {
     namespace 'com.vat.icare'
     compileSdk 33
@@ -16,6 +22,9 @@ android {
         targetSdk 33
         versionCode 1
         versionName "1.0.1"
+
+        // Agora App ID comes from local.properties (git-ignored), never from source code.
+        buildConfigField "String", "AGORA_APP_ID", "\"${localProps.getProperty('AGORA_APP_ID', '')}\""
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -73,14 +82,12 @@ dependencies {
     implementation 'com.google.firebase:firebase-auth:22.1.0'
     implementation 'com.google.firebase:firebase-database:20.2.2'
     implementation 'com.google.firebase:firebase-storage:20.2.1'
-    implementation 'com.google.firebase:firebase-crash:16.2.1'
     implementation(platform("com.google.firebase:firebase-bom:32.2.0"))
     implementation("com.google.firebase:firebase-analytics")
     implementation 'com.google.firebase:firebase-messaging:23.2.0'
     implementation 'com.firebaseui:firebase-ui-database:8.0.1'
     //https://github.com/square/picasso (Apache License 2.0)
     implementation 'com.squareup.okhttp:okhttp:2.5.0'
-    implementation "com.google.firebase:firebase-iid:21.1.0"
     implementation group: 'org.apache.commons', name: 'commons-math3', version: '3.6.1'
     //RoomDb
     implementation "androidx.room:room-ktx:2.5.2"

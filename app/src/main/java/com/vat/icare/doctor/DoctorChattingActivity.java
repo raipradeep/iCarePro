@@ -38,7 +38,6 @@ import com.vat.icare.R;
 import com.vat.icare.calls.AudioCallActivity;
 import com.vat.icare.calls.VideoCallActivity;
 import com.vat.icare.chats.MessageAdapter;
-import com.vat.icare.chats.fcm.APIService;
 import com.vat.icare.chats.fcm.Data;
 import com.vat.icare.chats.fcm.RetroClient;
 import com.vat.icare.chats.fcm.Sender;
@@ -82,7 +81,6 @@ public class DoctorChattingActivity extends AppCompatActivity {
     private final List<Message> messagesList = new ArrayList<>();
 
     // User data
-    private APIService apiService;
 
     private String currentUserId;
 
@@ -92,7 +90,6 @@ public class DoctorChattingActivity extends AppCompatActivity {
     private ImageView chat_send;
     TextView txtv_chatUserName;
     ImageView backPressChat;
-    String FCM_URL = "https://fcm.googleapis.com/";
     SessionManager sessionManager;
 
     // Will be used on Notifications to detairminate if user has chat window open
@@ -113,7 +110,6 @@ public class DoctorChattingActivity extends AppCompatActivity {
         messageEditText = findViewById(R.id.input);
         chat_send = findViewById(R.id.chat_send);
 
-        apiService = RetroClient.getClient(FCM_URL).create(APIService.class);
 
         otherUserId = getIntent().getStringExtra("useridFirebase");
         otherUserToken = getIntent().getStringExtra("userTokenFirebase");
@@ -532,33 +528,15 @@ public class DoctorChattingActivity extends AppCompatActivity {
     }
 
     private void sendNotification(final String username, final String message, final String type) {
-
-        final Data data = new Data(currentUserId, R.drawable.ic_message_text_new, username, message, getString(R.string.strNewMessage), otherUserId, type);
-
-        final Sender sender = new Sender(data, data, otherUserToken);
-
-        String json = new Gson().toJson(sender);
-        Log.e(TAG, "sendNotification: " + json);
-
-        apiService.sendNotification(sender).enqueue(new Callback<ResponseBody>() {
-            @Override
-            public void onResponse(@NotNull Call<ResponseBody> call, @NotNull Response<ResponseBody> response) {
-                if (response.isSuccessful()) {
-                    try {
-                        String b = response.body().string();
-                        Log.e(TAG, "onResponse: " + b);
-                    } catch (IOException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-                //assert response.code() != 200 || response.body() != null;
-            }
-
-            @Override
-            public void onFailure(@NotNull Call<ResponseBody> call, @NotNull Throwable t) {
-
-            }
-        });
-
+        // Push is sent by the Cloud Function in /functions, which reacts to this record.
+        // (The old client-side call used the shut-down legacy FCM API and a hardcoded server key.)
+        HashMap<String, Object> notification = new HashMap<>();
+        notification.put("from", currentUserId);
+        notification.put("username", username);
+        notification.put("title", "You have a new Message");
+        notification.put("body", message);
+        notification.put("type", type);
+        notification.put("timestamp", ServerValue.TIMESTAMP);
+        FirebaseDatabase.getInstance().getReference().child("Notifications").child(otherUserId).push().setValue(notification);
     }
 }

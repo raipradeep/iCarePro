@@ -38,6 +38,9 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
         }
 
         String notificationTitle = remoteMessage.getData().get("title");
+        if (notificationTitle == null) {
+            return;
+        }
         String notificationMessage = remoteMessage.getData().get("body");
         String notificationAction = remoteMessage.getData().get("click_action");
         String notificationFrom = remoteMessage.getData().get("from_user_id");
@@ -56,12 +59,12 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
                         .setAutoCancel(true)
                         .setDefaults(Notification.DEFAULT_LIGHTS | Notification.DEFAULT_SOUND | Notification.DEFAULT_VIBRATE);
 
-                Intent intent = new Intent(notificationAction);
-                intent.putExtra("userid", notificationFrom);
+                Intent intent = new Intent(this, PersonalChats.class);
+                intent.putExtra("useridFirebase", notificationFrom);
 
-                // Extract a unique notification from sender userId so we can have only 1 notification per user
+                // One notification per sender (uids contain letters, so hash them instead of parsing digits)
 
-                int notificationId = Integer.parseInt(notificationFrom.replaceAll("[^0-9]", ""));
+                int notificationId = Math.abs(String.valueOf(notificationFrom).hashCode());
 
                 PendingIntent pendingIntent = PendingIntent.getActivity(this, notificationId % 65535,
                         intent, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
@@ -134,6 +137,16 @@ public class FirebaseMessagingService extends com.google.firebase.messaging.Fire
             // Pushing notification to device
 
             notificationManager.notify(notificationId + 2 % 65535, notification.build());
+        }
+    }
+
+    @Override
+    public void onNewToken(@androidx.annotation.NonNull String token) {
+        super.onNewToken(token);
+        com.google.firebase.auth.FirebaseUser user = com.google.firebase.auth.FirebaseAuth.getInstance().getCurrentUser();
+        if (user != null) {
+            com.google.firebase.database.FirebaseDatabase.getInstance().getReference()
+                    .child("Users").child(user.getUid()).child("token").setValue(token);
         }
     }
 }
