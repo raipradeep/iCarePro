@@ -2,8 +2,6 @@
 
 An Android health-care app that connects **patients and doctors**. Patients can measure basic vital signs with the phone camera, chat and video-call doctors, book appointments, and get medicine reminders.
 
-> ⚠️ **Disclaimer:** This is a college/learning project. The vital-sign readings are estimates and are **not a medical device**. Do not use them for diagnosis or treatment.
-
 ## Screenshots
 
 <img width="250" alt="Screenshot_20261129-134854" src="https://github.com/user-attachments/assets/0c123826-6d10-46a7-b59f-25093beb6c11" />
