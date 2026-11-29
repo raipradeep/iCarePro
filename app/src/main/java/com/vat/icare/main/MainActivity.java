@@ -1,11 +1,8 @@
 package com.vat.icare.main;
 
 import android.Manifest;
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.Intent;
 import android.content.pm.PackageManager;
-import android.net.wifi.hotspot2.pps.HomeSp;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
@@ -23,7 +20,6 @@ import com.vat.icare.main.fragment.BPHeartFragement;
 import com.vat.icare.main.fragment.ChatFragment;
 import com.vat.icare.main.fragment.DoctorFragment;
 import com.vat.icare.main.fragment.ProfileFragment;
-import com.vat.icare.virtualSigns.StartVitalSigns;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -43,7 +39,6 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    @SuppressLint("NonConstantResourceId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -72,23 +67,14 @@ public class MainActivity extends AppCompatActivity {
 
         binding.bottomNavigation.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            switch (id) {
-                case R.id.navDoctor: {
-                    setCurrentFragment(doctors);
-                    break;
-                }
-                case R.id.navBPHeart: {
-                    setCurrentFragment(heartFragement);
-                    break;
-                }
-                case R.id.navChats: {
-                    setCurrentFragment(chatFragment);
-                    break;
-                }
-                case R.id.navProfile: {
-                    setCurrentFragment(profileFragment);
-                    break;
-                }
+            if (id == R.id.navDoctor) {
+                setCurrentFragment(doctors);
+            } else if (id == R.id.navBPHeart) {
+                setCurrentFragment(heartFragement);
+            } else if (id == R.id.navChats) {
+                setCurrentFragment(chatFragment);
+            } else if (id == R.id.navProfile) {
+                setCurrentFragment(profileFragment);
             }
             return true;
         });
